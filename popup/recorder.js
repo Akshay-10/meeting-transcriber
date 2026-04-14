@@ -56,7 +56,7 @@ class AudioRecorder {
         errorMessage = 'Microphone is busy in another app. Close other apps using mic and retry.';
       }
       
-      console.error("❌ Recorder Error:", errorMessage, error);
+      console.error("❌ Recorderr Error:", errorMessage, error);
       const wrappedError = new Error(errorMessage);
       wrappedError.name = error.name || 'RecorderError';
       wrappedError.cause = error;
