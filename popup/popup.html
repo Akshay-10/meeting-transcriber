@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meeting Transcriber</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Transcriber</h1>
+  
+  <div id="status-display" class="status idle">Idle</div>
+
+  <div class="button-group">
+    <button id="start-btn" class="btn primary">Start Session</button>
+    <button id="end-btn" class="btn danger" disabled>End Session</button>
+  </div>
+
+  <div id="permission-help" class="permission-help hidden" role="alert" aria-live="polite">
+    <p id="permission-help-text">Microphone is blocked.</p>
+    <div class="help-actions">
+      <button id="open-mic-settings-btn" class="btn secondary">Open Mic Settings</button>
+      <button id="open-extensions-btn" class="btn tertiary">Open Extensions Page</button>
+    </div>
+  </div>
+
+  <!-- SCRIPT ORDER IS MANDATORY: recorder.js MUST load before popup.js -->
+ <script src="recorder.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
