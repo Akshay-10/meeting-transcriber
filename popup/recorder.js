@@ -50,7 +50,7 @@ class AudioRecorder {
         ? 'Permission denied! Check browser prompt.'
         : `Error: ${error.message}`;
       
-      console.error("❌ Recorder Error:", errorMessage);
+      console.log("❌ Recorder Error:", errorMessage);
       const wrappedError = new Error(errorMessage);
       wrappedError.name = error.name || 'RecorderError';
       throw wrappedError;
