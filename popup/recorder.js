@@ -46,13 +46,20 @@ class AudioRecorder {
       console.log('🟢 Recording started.');
       return Promise.resolve();
     } catch (error) {
-      const errorMessage = error.name === 'NotAllowedError' 
-        ? 'Permission denied! Check browser prompt.'
-        : `Error: ${error.message}`;
+      let errorMessage = `Error: ${error.message}`;
+
+      if (error.name === 'NotAllowedError') {
+        errorMessage = 'Microphone permission denied or blocked by browser settings.';
+      } else if (error.name === 'NotFoundError') {
+        errorMessage = 'No microphone device found. Connect a microphone and try again.';
+      } else if (error.name === 'NotReadableError') {
+        errorMessage = 'Microphone is busy in another app. Close other apps using mic and retry.';
+      }
       
-      console.log("❌ Recorder Error:", errorMessage);
+      console.error("❌ Recorder Error:", errorMessage, error);
       const wrappedError = new Error(errorMessage);
       wrappedError.name = error.name || 'RecorderError';
+      wrappedError.cause = error;
       throw wrappedError;
     }
   }

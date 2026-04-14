@@ -67,10 +67,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const result = await chrome.storage.local.get(['sessionState']);
       const currentState = result.sessionState || 'idle';
       updateUI(currentState);
+      if (currentState === 'blocked') {
+        showPermissionHelp('Microphone access is blocked. Open mic settings, allow access, then reload this extension.');
+      } else {
+        hidePermissionHelp();
+      }
       console.log("Loaded state:", currentState);
     } catch (error) {
       console.error('Load state error:', error);
       updateUI('idle');
+      hidePermissionHelp();
     }
   }
 
@@ -92,9 +98,12 @@ document.addEventListener('DOMContentLoaded', () => {
       await setState('recording');
     } catch (error) {
       console.error("❌ Mic error:", error);
-      await setState(error.name === 'NotAllowedError' ? 'blocked' : 'idle');
+      const blocked = error.name === 'NotAllowedError';
+      await setState(blocked ? 'blocked' : 'idle');
       if (error.name === 'NotAllowedError') {
-        showPermissionHelp('Microphone access is blocked. Allow it in Chrome settings, then reload this extension page.');
+        showPermissionHelp('Microphone access is blocked. Open mic settings, allow access, then reload this extension.');
+      } else if (error.name === 'NotFoundError') {
+        showPermissionHelp('No microphone detected. Connect a mic and try Start Session again.');
       } else {
         alert(`Could not start recording: ${error.message}`);
       }
